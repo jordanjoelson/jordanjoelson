@@ -1,3 +1,3 @@
-Undergraduate Computer Science student at UT Dallas.
-
-You can reach me at jordan [at] jordanjoelson [dot] com.
+<p align="center">
+  <a href="https://jordanjoelson.com"><img src="profile.svg" alt="Jordan Joelson, Computer Science at UT Dallas, with tools, hobbies, contacts and GitHub stats. Opens jordanjoelson.com"></a>
+</p>
