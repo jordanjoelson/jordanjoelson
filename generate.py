@@ -97,10 +97,12 @@ art_w = ART_W + 30
 lines = [f'<tspan fill="{TXT}">{escape(USER)} {"—" * (WIDTH - len(USER) - 1)}</tspan>']
 lines += [info_line(r) for r in INFO]
 LH = art_lh * (len(ASCII) - 1) / (len(lines) - 1)  # spaces the rows so both sides start and end together
-w, h = art_w + WIDTH * CW + 30, max(len(ASCII) * art_lh, len(lines) * LH) + 40
+w, h = art_w + WIDTH * CW + 15, max(len(ASCII) * art_lh, len(lines) * LH) + 40
 
 svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:.0f}" height="{h:.0f}" '
-       f'font-family="Consolas, \'Courier New\', monospace" font-size="16">',
+       f'font-family="Card, \'Courier New\', monospace" font-size="16">',
+       # Consolas is narrower than CW; widened to match, so lines reach the right edge
+       "<style>@font-face{font-family:Card;src:local('Consolas');size-adjust:109.15%}</style>",
        f'<rect width="100%" height="100%" rx="15" fill="{BG}"/>',
        f'<text x="15" y="30" fill="{TXT}" font-size="{art_fs:.2f}" xml:space="preserve">']
 svg += [f'<tspan x="15" dy="{0 if i == 0 else art_lh:.2f}">{escape(l)}</tspan>' for i, l in enumerate(ASCII)]
